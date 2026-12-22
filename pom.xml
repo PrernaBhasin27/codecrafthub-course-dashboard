@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    pom.xml tells Maven how to build the project:
+    which Java version to use, which libraries (dependencies) to download,
+    and which plugins to run.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Inheriting from spring-boot-starter-parent gives us sensible defaults
+        and a curated set of library versions that are known to work together,
+        so we don't have to specify a version for each Spring dependency.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.2.1</version>
+        <relativePath/>
+    </parent>
+
+    <!-- The "coordinates" that identify this project -->
+    <groupId>com.codecrafthub</groupId>
+    <artifactId>codecrafthub</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>CodeCraftHub</name>
+    <description>A simple learning platform to track courses, using a JSON file for storage</description>
+
+    <properties>
+        <java.version>21</java.version>
+    </properties>
+
+    <dependencies>
+        <!--
+            Spring Web MVC: lets us build REST APIs with @RestController.
+            It also brings in:
+              - an embedded Tomcat web server (no separate server install needed)
+              - Jackson, the library that converts Java objects to/from JSON
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+
+        <!--
+            Bean Validation: lets us put rules like @NotBlank on fields
+            and have Spring check them automatically with @Valid.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                Lets us run the app with "mvn spring-boot:run" and package it
+                as a single runnable jar with "mvn package".
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>
